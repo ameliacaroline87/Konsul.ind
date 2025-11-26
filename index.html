@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsul.ind - Platform Konsultasi Bisnis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./assets/logo1.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        :root {
+            --primary-color: #4C8AB3;
+            --secondary-color: #FFFFFF;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        /* Landing Page */
+        .landing-page {
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-register {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-register:hover {
+            background: #3a6d8f;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #6BA3C7);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero-btn {
+            background: white;
+            color: var(--primary-color);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            transition: transform 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+        }
+
+        .feature-card h4 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--primary-color);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Auth Modal */
+        .auth-modal .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+
+        .auth-modal .modal-header {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            padding: 20px 30px;
+        }
+
+        .auth-modal .modal-body {
+            padding: 40px;
+        }
+
+        .form-control {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(76, 138, 179, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 12px;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a6d8f;
+            border-color: #3a6d8f;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .sidebar {
+            background: white;
+            min-height: 100vh;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            padding: 0;
+        }
+
+        .sidebar-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #f0f8ff;
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .sidebar-menu i {
+            font-size: 1.3rem;
+            margin-right: 15px;
+            width: 25px;
+        }
+
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .top-navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-navbar h2 {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1.8rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .content-area {
+            padding: 30px;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Cards */
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-card h5 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .quick-stat {
+            background: linear-gradient(135deg, var(--primary-color), #6BA3C7);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .quick-stat h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .quick-stat p {
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Mentor Cards */
+        .mentor-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mentor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .mentor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 3px solid #e0e0e0;
+        }
+
+        .mentor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mentor-avatar .initial {
+            font-weight: 600;
+            font-size: 2rem;
+        }
+
+        .mentor-info {
+            flex: 1;
+        }
+
+        .mentor-info h5 {
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .mentor-specialty {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .mentor-rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        /* Community Posts */
+        .post-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .post-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .post-action {
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .post-action:hover {
+            color: var(--primary-color);
+        }
+
+        /* Product Cards */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary-color), #6BA3C7);
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-image img {
+    max-width: 30%;
+    max-height: 150px; /* bebas sesuai kebutuhan */
+    object-fit: contain;
+}
+
+        
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        /* Article Cards */
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .article-thumbnail {
+            width: 200px;
+            height: 140px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-color), #6BA3C7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .article-content {
+            flex: 1;
+        }
+
+        .article-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Chatbot */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            z-index: 999;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .chat-message.bot {
+            background: #e9ecef;
+            margin-right: auto;
+        }
+
+        .chat-message.user {
+            background: var(--primary-color);
+            color: white;
+            margin-left: auto;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin-right: 10px;
+        }
+
+        .chatbot-input button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            /* Mobile Sidebar */
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                width: 250px;
+                height: 100vh;
+                z-index: 1050;
+                transition: left 0.3s;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .mobile-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 1049;
+            }
+
+            .mobile-overlay.show {
+                display: block;
+            }
+
+            .main-content {
+                width: 100% !important;
+                max-width: 100% !important;
+                flex: 0 0 100% !important;
+            }
+
+            .top-navbar {
+                padding: 12px 15px;
+            }
+
+            .top-navbar h2 {
+                font-size: 1.3rem;
+            }
+
+            .hamburger-menu {
+                display: block !important;
+                font-size: 1.5rem;
+                cursor: pointer;
+                margin-right: 15px;
+            }
+
+            .content-area {
+                padding: 15px;
+            }
+
+            .quick-stat {
+                margin-bottom: 15px;
+            }
+
+            .quick-stat h3 {
+                font-size: 2rem;
+            }
+
+            /* Mentor card mobile */
+            .mentor-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .mentor-avatar {
+                margin: 0 auto;
+            }
+
+            /* Product grid mobile */
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Article card mobile */
+            .article-card {
+                flex-direction: column;
+            }
+
+            .article-thumbnail {
+                width: 100%;
+                height: 180px;
+            }
+
+            /* Chatbot mobile */
+            .chatbot-window {
+                width: calc(100% - 20px);
+                right: 10px;
+                left: 10px;
+            }
+
+            .chatbot-btn {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            /* Modal mobile */
+            .auth-modal .modal-body {
+                padding: 25px;
+            }
+
+            /* Stats section mobile */
+            .stats-section .col-6 {
+                margin-bottom: 20px;
+            }
+
+            /* Feature card mobile */
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .feature-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+
+            /* Post card mobile */
+            .post-actions {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            /* Dashboard cards mobile */
+            .dashboard-card {
+                margin-bottom: 20px;
+            }
+
+            /* User avatar mobile */
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            /* Navbar mobile */
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .btn-login, .btn-register {
+                padding: 6px 20px;
+                font-size: 0.9rem;
+            }
+
+            /* Footer mobile */
+            .footer {
+                padding: 30px 0 15px;
+            }
+
+            .footer .col-md-4 {
+                margin-bottom: 25px;
+            }
+        }
+
+        /* Hamburger menu - hidden by default on desktop */
+        .hamburger-menu {
+            display: none;
+            color: var(--text-dark);
+        }
+
+        /* Notification Panel */
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .notification-panel {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            width: 380px;
+            max-height: 500px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .notification-panel.show {
+            display: flex;
+        }
+
+        .notification-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .notification-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .notification-item {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .notification-item:hover {
+            background: #f8f9fa;
+        }
+
+        .notification-item.unread {
+            background: #e3f2fd;
+        }
+
+        .notification-item .notification-icon-type {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        .notification-icon-type.success {
+            background: #d4edda;
+            color: #28a745;
+        }
+
+        .notification-icon-type.info {
+            background: #d1ecf1;
+            color: #17a2b8;
+        }
+
+        .notification-icon-type.warning {
+            background: #fff3cd;
+            color: #ffc107;
+        }
+
+        .notification-item-content {
+            flex: 1;
+        }
+
+        .notification-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .notification-item-message {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .notification-item-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .notification-delete {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .notification-delete:hover {
+            color: #dc3545;
+        }
+
+        .notification-footer {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+
+        .notification-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .navbar,
+        body.dark-mode .sidebar,
+        body.dark-mode .top-navbar,
+        body.dark-mode .dashboard-card,
+        body.dark-mode .mentor-card,
+        body.dark-mode .post-card,
+        body.dark-mode .product-card,
+        body.dark-mode .article-card,
+        body.dark-mode .notification-panel,
+        body.dark-mode .chatbot-window {
+            background: #2d2d2d;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .main-content {
+            background: #1a1a1a;
+        }
+
+        body.dark-mode .sidebar-menu a {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .sidebar-menu a:hover,
+        body.dark-mode .sidebar-menu a.active {
+            background: #3a3a3a;
+        }
+
+        body.dark-mode .form-control {
+            background: #2d2d2d;
+            border-color: #444;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .text-muted {
+            color: #999 !important;
+        }
+
+        body.dark-mode .notification-item:hover {
+            background: #3a3a3a;
+        }
+
+        body.dark-mode .notification-item.unread {
+            background: #2a3f5f;
+        }
+
+        /* Settings Page Styles */
+        .settings-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .settings-section h5 {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-item-info h6 {
+            margin: 0 0 5px 0;
+            font-weight: 500;
+        }
+
+        .settings-item-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        .profile-photo-upload {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .profile-photo-upload img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-photo-upload .upload-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .profile-photo-upload:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .notification-panel {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .settings-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <img src="assets/logo.png" height="150">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#features">Fitur</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">Tentang</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Kontak</a>
+                        </li>
+                        <li class="nav-item">
+                            <button class="btn btn-login" data-bs-toggle="modal" data-bs-target="#loginModal">Masuk</button>
+                            <button class="btn btn-register" data-bs-toggle="modal" data-bs-target="#registerModal">Daftar</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <h1>Platform Konsultasi Bisnis Terpercaya</h1>
+                <p>Kembangkan bisnis Anda bersama mentor ahli, komunitas profesional, dan berbagai layanan bisnis digital</p>
+
+        <video id="video" autoplay loop muted style="width: 500px; border-radius: 10px; padding-bottom: 10px;">
+            <source src="assets/video.mp4">
+        </video>
+<br>
+
+                <button class="hero-btn" data-bs-toggle="modal" data-bs-target="#registerModal">Mulai Sekarang Gratis</button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <h2 class="section-title">Fitur Unggulan Kami</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h4>Konsultasi dengan Mentor Ahli</h4>
+                            <p>Dapatkan bimbingan langsung dari mentor berpengalaman di berbagai bidang bisnis untuk mengembangkan usaha Anda</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-chat-dots"></i>
+                            </div>
+                            <h4>Komunitas Bisnis Aktif</h4>
+                            <p>Bergabung dengan komunitas entrepreneur dan pemilik bisnis untuk berbagi pengalaman dan solusi</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <h4>Toko Produk Digital</h4>
+                            <p>Akses berbagai produk digital, template, tools, dan layanan untuk mendukung pertumbuhan bisnis Anda</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-book"></i>
+                            </div>
+                            <h4>Artikel & Edukasi</h4>
+                            <p>Baca artikel terkini seputar strategi bisnis, marketing, keuangan, dan tips mengembangkan usaha</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                            <h4>Asisten Virtual 24/7</h4>
+                            <p>Chatbot cerdas siap membantu Anda menemukan informasi dan fitur yang tepat kapan saja</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4>Platform Aman & Terpercaya</h4>
+                            <p>Data dan transaksi Anda dijamin aman dengan sistem keamanan berlapis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Mentor Ahli</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">Pengguna Aktif</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-label">Konsultasi Sukses</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Kepuasan Pengguna</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" id="about">
+            <div class="container">
+                <h2>Siap Mengembangkan Bisnis Anda?</h2>
+                <p>Bergabunglah dengan ribuan entrepreneur yang telah sukses bersama Konsul.ind</p>
+                <button class="hero-btn" data-bs-toggle="modal" data-bs-target="#registerModal">Daftar Sekarang</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5>Konsul.ind</h5>
+                        <p>Platform konsultasi bisnis terpercaya untuk membantu UMKM dan entrepreneur berkembang</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Link Cepat</h5>
+                        <ul>
+                            <li><a href="#features">Fitur</a></li>
+                            <li><a href="#about">Tentang Kami</a></li>
+                            <li><a href="#">Syarat & Ketentuan</a></li>
+                            <li><a href="#">Kebijakan Privasi</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Nama</h5>
+                        <ul>
+                            <li> Amelia Caroline Siswanto</li>
+                            <li> 062302015</li>
+                            <li> Bisnis Digital, Universitas Sugeng Hartono</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Konsul.ind. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade auth-modal" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Masuk ke Akun Anda</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <input type="email" class="form-control" id="loginEmail" placeholder="Email" required>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                        <button type="submit" class="btn btn-primary w-100">Masuk</button>
+                        <p class="text-center mt-3 mb-0">Belum punya akun? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal" style="color: var(--primary-color)">Daftar</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade auth-modal" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Daftar Akun Baru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <input type="text" class="form-control" id="registerName" placeholder="Nama Lengkap" required>
+                        <input type="email" class="form-control" id="registerEmail" placeholder="Email" required>
+                        <input type="password" class="form-control" id="registerPassword" placeholder="Password" required>
+                        <button type="submit" class="btn btn-primary w-100">Daftar</button>
+                        <p class="text-center mt-3 mb-0">Sudah punya akun? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal" style="color: var(--primary-color)">Masuk</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <div class="sidebar-header">Konsul.ind</div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" onclick="showPage('homePage')" id="menuHome" class="active"><i class="bi bi-house-door"></i> Dashboard</a></li>
+                    <li><a href="#" onclick="showPage('konsultasiPage')" id="menuKonsultasi"><i class="bi bi-people"></i> Konsultasi</a></li>
+                    <li><a href="#" onclick="showPage('komunitasPage')" id="menuKomunitas"><i class="bi bi-chat-dots"></i> Komunitas</a></li>
+                    <li><a href="#" onclick="showPage('tokoPage')" id="menuToko"><i class="bi bi-shop"></i> Toko Bisnis</a></li>
+                    <li><a href="#" onclick="showPage('artikelPage')" id="menuArtikel"><i class="bi bi-book"></i> Artikel</a></li>
+                    <li><a href="#" onclick="showPage('profilPage')" id="menuProfil"><i class="bi bi-person"></i> Profil</a></li>
+                    <li><a href="#" onclick="showPage('pengaturanPage')" id="menuPengaturan"><i class="bi bi-gear"></i> Pengaturan</a></li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 main-content">
+                <!-- Top Navbar -->
+                <div class="top-navbar">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-list hamburger-menu" onclick="toggleSidebar()"></i>
+                        <h2 id="pageTitle">Dashboard</h2>
+                    </div>
+                    <div class="user-menu">
+                        <div class="notification-icon" onclick="toggleNotificationPanel()">
+                            <i class="bi bi-bell"></i>
+                            <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                        </div>
+                        <div class="dropdown">
+                            <div class="user-avatar" data-bs-toggle="dropdown">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="showPage('profilPage')"><i class="bi bi-person me-2"></i> Profil</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="showPage('pengaturanPage')"><i class="bi bi-gear me-2"></i> Pengaturan</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i> Keluar</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Panel -->
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-header">
+                        <h5>Notifikasi</h5>
+                        <div>
+                            <a href="#" onclick="markAllAsRead()" style="font-size: 0.9rem; color: var(--primary-color); text-decoration: none; margin-right: 15px;">Tandai Semua Dibaca</a>
+                            <i class="bi bi-x-lg" onclick="toggleNotificationPanel()" style="cursor: pointer;"></i>
+                        </div>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <!-- Notifications will be loaded here -->
+                    </div>
+                    <div class="notification-footer">
+                        <a href="#" onclick="clearAllNotifications()">Hapus Semua Notifikasi</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Overlay -->
+                <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+                <!-- Content Area -->
+                <div class="content-area">
+                    <!-- Home/Dashboard Page -->
+                    <div id="homePage" class="page-content active">
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="quick-stat">
+                                    <h3>12</h3>
+                                    <p>Konsultasi Bulan Ini</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="quick-stat">
+                                    <h3>45</h3>
+                                    <p>Postingan Komunitas</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="quick-stat">
+                                    <h3>8</h3>
+                                    <p>Produk Dibeli</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="quick-stat">
+                                    <h3>23</h3>
+                                    <p>Artikel Disimpan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="dashboard-card">
+                                    <h5><i class="bi bi-people me-2"></i>Mentor Rekomendasi</h5>
+                                    <div id="recommendedMentors"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="dashboard-card">
+                                    <h5><i class="bi bi-book me-2"></i>Artikel Terbaru</h5>
+                                    <div id="latestArticles"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Konsultasi Page -->
+                    <div id="konsultasiPage" class="page-content">
+                        <div class="dashboard-card">
+                            <h5>Pilih Mentor Ahli</h5>
+                            <div id="mentorList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Komunitas Page -->
+                    <div id="komunitasPage" class="page-content">
+                        <div class="mb-3">
+                            <button class="btn btn-primary" onclick="showCreatePost()">
+                                <i class="bi bi-plus-lg me-2"></i>Buat Postingan
+                            </button>
+                        </div>
+                        <div id="postList"></div>
+                    </div>
+
+                    <!-- Toko Page -->
+                    <div id="tokoPage" class="page-content">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>Produk & Layanan</h5>
+                            <button class="btn btn-outline-primary">
+                                <i class="bi bi-cart3 me-2"></i>Keranjang <span class="badge bg-primary" id="cartCount">0</span>
+                            </button>
+                        </div>
+                        <div class="product-grid" id="productList"></div>
+                    </div>
+
+                    <!-- Artikel Page -->
+                    <div id="artikelPage" class="page-content">
+                        <div id="articleList"></div>
+                    </div>
+
+                    <!-- Profil Page -->
+                    <div id="profilPage" class="page-content">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="dashboard-card text-center">
+                                    <div class="profile-photo-upload" onclick="document.getElementById('photoUpload').click()">
+                                        <img id="profilePhoto" style="display: none;">
+                                        <i class="bi bi-person" id="profilePhotoIcon"></i>
+                                        <div class="upload-overlay">
+                                            <i class="bi bi-camera"></i> Ubah Foto
+                                        </div>
+                                    </div>
+                                    <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
+                                    <h4 id="profileName">Pengguna</h4>
+                                    <p class="text-muted" id="profileEmail">user@example.com</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="showPage('pengaturanPage')">Edit Profil</button>
+                                </div>
+                                <div class="dashboard-card">
+                                    <h6 class="mb-3">Statistik</h6>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Konsultasi</span>
+                                        <strong>12</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Postingan</span>
+                                        <strong>45</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Artikel Disimpan</span>
+                                        <strong>23</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="dashboard-card">
+                                    <h5 class="mb-3">Riwayat Konsultasi</h5>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Mentor</th>
+                                                    <th>Tanggal</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="consultationHistory">
+                                                <tr>
+                                                    <td>Dr. Budi Santoso</td>
+                                                    <td>20 Nov 2024</td>
+                                                    <td><span class="badge bg-success">Selesai</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Siti Nurhaliza</td>
+                                                    <td>15 Nov 2024</td>
+                                                    <td><span class="badge bg-success">Selesai</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="dashboard-card mt-3">
+                                    <h5 class="mb-3">Riwayat Transaksi</h5>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Produk</th>
+                                                    <th>Tanggal</th>
+                                                    <th>Total</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="transactionHistory">
+                                                <!-- Will be populated dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Page -->
+                    <div id="pengaturanPage" class="page-content">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="settings-section">
+                                    <h5><i class="bi bi-person-circle"></i> Informasi Akun</h5>
+                                    <div class="mb-3">
+                                        <label class="form-label">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="settingsName">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="settingsEmail">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Nomor Telepon</label>
+                                        <input type="tel" class="form-control" id="settingsPhone" placeholder="08xxxxxxxxxx">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="saveAccountSettings()">Simpan Perubahan</button>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h5><i class="bi bi-shield-lock"></i> Keamanan</h5>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password Lama</label>
+                                        <input type="password" class="form-control" id="oldPassword">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password Baru</label>
+                                        <input type="password" class="form-control" id="newPassword">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Konfirmasi Password Baru</label>
+                                        <input type="password" class="form-control" id="confirmPassword">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="changePassword()">Ubah Password</button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="settings-section">
+                                    <h5><i class="bi bi-bell"></i> Preferensi Notifikasi</h5>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Notifikasi Konsultasi</h6>
+                                            <p>Terima notifikasi tentang jadwal dan update konsultasi</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="notifKonsultasi" checked onchange="saveNotificationSettings()">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Notifikasi Komunitas</h6>
+                                            <p>Terima notifikasi tentang aktivitas di komunitas</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="notifKomunitas" checked onchange="saveNotificationSettings()">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Notifikasi Artikel Baru</h6>
+                                            <p>Terima notifikasi saat ada artikel baru</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="notifArtikel" checked onchange="saveNotificationSettings()">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Notifikasi Pembayaran</h6>
+                                            <p>Terima notifikasi tentang status transaksi</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="notifPembayaran" checked onchange="saveNotificationSettings()">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Suara Notifikasi</h6>
+                                            <p>Mainkan suara saat notifikasi masuk</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="notifSound" checked onchange="saveNotificationSettings()">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h5><i class="bi bi-palette"></i> Tampilan</h5>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Mode Gelap</h6>
+                                            <p>Aktifkan tema gelap untuk kenyamanan mata</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="darkMode" onchange="toggleDarkMode()">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Bahasa</h6>
+                                            <p>Pilih bahasa aplikasi</p>
+                                        </div>
+                                        <select class="form-select" id="languageSetting" onchange="saveLanguage()">
+                                            <option value="id">Indonesia</option>
+                                            <option value="en">English</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h5><i class="bi bi-shield-check"></i> Privasi & Keamanan</h5>
+                                    <div class="settings-item">
+                                        <div class="settings-item-info">
+                                            <h6>Profil Publik</h6>
+                                            <p>Tampilkan profil Anda di komunitas</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="publicProfile" checked onchange="savePrivacySettings()">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-btn" id="chatbotBtn" onclick="toggleChatbot()">
+        <i class="bi bi-chat-dots"></i>
+    </div>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <span><i class="bi bi-robot me-2"></i>Asisten Konsul.ind</span>
+            <i class="bi bi-x-lg" onclick="toggleChatbot()" style="cursor: pointer;"></i>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-message bot">
+                Halo! Saya asisten virtual Konsul.ind. Ada yang bisa saya bantu?
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ketik pesan...">
+            <button onclick="sendMessage()"><i class="bi bi-send"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data dummy
+        const mentors = [
+            { 
+                id: 1, 
+                name: 'Dr. Gabriel', 
+                specialty: 'Strategi Bisnis', 
+                rating: 4.8, 
+                price: 150000, 
+                desc: 'Expert dalam business development dengan pengalaman 15+ tahun',
+                photo: 'assets/gambar.jpg', // Ganti dengan URL foto mentor
+                initial: 'G'
+            },
+            { 
+                id: 2, 
+                name: 'Siti Nurhaliza', 
+                specialty: 'Digital Marketing', 
+                rating: 4.9, 
+                price: 200000, 
+                desc: 'Spesialis social media marketing dan growth hacking',
+                photo: 'assets/gambar3.jpg',
+                initial: 'SN'
+            },
+            { 
+                id: 3, 
+                name: 'Ahmad Dahlan', 
+                specialty: 'Manajemen Keuangan', 
+                rating: 4.7, 
+                price: 175000, 
+                desc: 'Konsultan keuangan bersertifikat untuk UMKM',
+                photo: 'assets/gambar2.jpg',
+                initial: 'AD'
+            },
+            { 
+                id: 4, 
+                name: 'Rina Wijaya', 
+                specialty: 'Pengembangan Produk', 
+                rating: 4.6, 
+                price: 180000, 
+                desc: 'Product manager berpengalaman di startup unicorn',
+                photo: 'assets/gambar4.jpg',
+                initial: 'RW'
+            }
+        ];
+
+        const posts = [
+            { id: 1, author: 'John Doe', content: 'Bagaimana cara meningkatkan penjualan di e-commerce? Saya sudah coba berbagai strategi tapi hasil belum maksimal.', likes: 15, comments: 8, time: '2 jam lalu', photo:'assets/gambar5.jpg' },
+            { id: 2, author: 'Jane Smith', content: 'Tips memulai bisnis online dari nol. Sharing pengalaman saya yang berhasil mencapai omzet 100 juta dalam 6 bulan!', likes: 23, comments: 12, time: '5 jam lalu', photo:'assets/gambar7.jpg' },
+            { id: 3, author: 'Bob Wilson', content: 'Pengalaman saya menggunakan social media ads. ROI bisa sampai 500% kalau targetingnya tepat.', likes: 18, comments: 5, time: '1 hari lalu', photo:'assets/gambar6.jpg' }
+        ];
+
+        const products = [
+            { id: 1, name: 'Template Business Plan Lengkap', price: 99000, category: 'Dokumen', desc: 'Template business plan profesional siap pakai', image: 'assets/buku.png' },
+            { id: 2, name: 'Kursus Digital Marketing Premium', price: 499000, category: 'Kursus', desc: '30 hari belajar digital marketing dari nol', image: 'assets/buku2.png' },
+            { id: 3, name: 'Software Akuntansi UMKM', price: 299000, category: 'Software', desc: 'Kelola keuangan bisnis dengan mudah', image: 'assets/buku3.jpg' },
+            { id: 4, name: 'E-book Strategi Bisnis 2024', price: 149000, category: 'E-book', desc: '200+ halaman panduan strategi bisnis terkini', image: 'assets/buku4.jpg' },
+            { id: 5, name: 'Template Presentasi Pitch Deck', price: 79000, category: 'Dokumen', desc: '50+ slide profesional untuk investor pitching', image: 'assets/buku5.png' },
+            { id: 6, name: 'Konsultasi Website Development', price: 1500000, category: 'Layanan', desc: 'Jasa pembuatan website bisnis profesional', image: 'assets/buku6.png' }
+        ];
+
+        const articles = [
+            { id: 1, title: '10 Strategi Marketing yang Wajib Dicoba UMKM di 2024', author: 'Admin Konsul.ind', date: '20 Nov 2024', excerpt: 'Pelajari strategi marketing terbaru yang efektif untuk meningkatkan penjualan bisnis Anda...', image: 'assets/artikel.jpg' },
+            { id: 2, title: 'Cara Mengelola Keuangan Bisnis untuk Pemula', author: 'Dr. Budi Santoso', date: '18 Nov 2024', excerpt: 'Panduan lengkap mengelola cash flow dan membuat laporan keuangan sederhana...', image: 'assets/artikel2.jpg' },
+            { id: 3, title: 'Tren Bisnis Digital 2024 yang Harus Anda Ketahui', author: 'Siti Nurhaliza', date: '15 Nov 2024', excerpt: 'Analisis mendalam tentang tren bisnis digital yang akan mendominasi tahun ini...', image: 'assets/artikel3.jpg' }
+        ];
+
+        // State management
+        let currentUser = null;
+        let cart = [];
+        let notifications = [];
+        let settings = {
+            notifKonsultasi: true,
+            notifKomunitas: true,
+            notifArtikel: true,
+            notifPembayaran: true,
+            notifSound: true,
+            darkMode: false,
+            language: 'id',
+            publicProfile: true
+        };
+        let transactions = [];
+
+        // Initialize app
+        function initApp() {
+            // Selalu hapus session saat aplikasi dibuka
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            
+            // Selalu tampilkan landing page
+            hideDashboard();
+            
+            // Load data untuk siap digunakan saat login
+            loadMentors();
+            loadPosts();
+            loadProducts();
+            loadArticles();
+            loadRecommendations();
+        }
+
+        function loadUserData() {
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('settingsName').value = currentUser.name;
+            document.getElementById('settingsEmail').value = currentUser.email;
+            document.getElementById('settingsPhone').value = currentUser.phone || '';
+            
+            // Load profile photo if exists
+            if (currentUser.photo) {
+                document.getElementById('profilePhoto').src = currentUser.photo;
+                document.getElementById('profilePhoto').style.display = 'block';
+                document.getElementById('profilePhotoIcon').style.display = 'none';
+            }
+        }
+
+        function loadSettings() {
+            const savedSettings = JSON.parse(localStorage.getItem('appSettings') || '{}');
+            settings = { ...settings, ...savedSettings };
+            
+            // Apply settings to UI
+            document.getElementById('notifKonsultasi').checked = settings.notifKonsultasi;
+            document.getElementById('notifKomunitas').checked = settings.notifKomunitas;
+            document.getElementById('notifArtikel').checked = settings.notifArtikel;
+            document.getElementById('notifPembayaran').checked = settings.notifPembayaran;
+            document.getElementById('notifSound').checked = settings.notifSound;
+            document.getElementById('darkMode').checked = settings.darkMode;
+            document.getElementById('languageSetting').value = settings.language;
+            document.getElementById('publicProfile').checked = settings.publicProfile;
+            
+            // Apply dark mode if enabled
+            if (settings.darkMode) {
+                document.body.classList.add('dark-mode');
+            }
+        }
+
+        function loadNotifications() {
+            notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            updateNotificationUI();
+        }
+
+        function loadTransactions() {
+            transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
+            updateTransactionHistory();
+        }
+
+        function updateTransactionHistory() {
+            const tbody = document.getElementById('transactionHistory');
+            if (transactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Belum ada transaksi</td></tr>';
+            } else {
+                tbody.innerHTML = transactions.map(t => `
+                    <tr>
+                        <td>${t.product}</td>
+                        <td>${t.date}</td>
+                        <td>Rp ${t.amount.toLocaleString('id-ID')}</td>
+                        <td><span class="badge bg-${t.status === 'Berhasil' ? 'success' : 'warning'}">${t.status}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Auth functions
+        function checkAuth() {
+            currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                showDashboard();
+                document.getElementById('profileName').textContent = currentUser.name;
+                document.getElementById('profileEmail').textContent = currentUser.email;
+                document.getElementById('editName').value = currentUser.name;
+                document.getElementById('editEmail').value = currentUser.email;
+            }
+        }
+
+        function showDashboard() {
+            // Pastikan semua modal tertutup dan backdrop dihapus
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                const modalInstance = bootstrap.Modal.getInstance(modal);
+                if (modalInstance) {
+                    modalInstance.hide();
+                }
+            });
+            
+            // Hapus semua backdrop yang mungkin tersisa
+            const backdrops = document.querySelectorAll('.modal-backdrop');
+            backdrops.forEach(backdrop => backdrop.remove());
+            
+            // Reset body styles
+            document.body.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+            
+            // Sembunyikan landing page dan tampilkan dashboard
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+            document.getElementById('chatbotBtn').style.display = 'flex';
+            
+            // Load user data setelah login
+            loadUserData();
+            loadSettings();
+            loadNotifications();
+            loadTransactions();
+        }
+
+        function hideDashboard() {
+            // Tutup semua modal yang mungkin terbuka
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                const modalInstance = bootstrap.Modal.getInstance(modal);
+                if (modalInstance) {
+                    modalInstance.hide();
+                }
+            });
+            
+            // Hapus semua backdrop
+            const backdrops = document.querySelectorAll('.modal-backdrop');
+            backdrops.forEach(backdrop => backdrop.remove());
+            
+            // Reset body
+            document.body.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+            
+            document.getElementById('landingPage').style.display = 'block';
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('chatbotBtn').style.display = 'none';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Tutup modal login
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                if (loginModal) {
+                    loginModal.hide();
+                }
+                
+                // Hapus backdrop yang tersisa
+                const backdrop = document.querySelector('.modal-backdrop');
+                if (backdrop) {
+                    backdrop.remove();
+                }
+                document.body.classList.remove('modal-open');
+                document.body.style.overflow = '';
+                document.body.style.paddingRight = '';
+                
+                // Clear form
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                
+                // Tampilkan dashboard
+                showDashboard();
+            } else {
+                alert('Email atau password salah!');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                alert('Email sudah terdaftar!');
+                return;
+            }
+
+            const newUser = { name, email, password };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Tutup modal register
+            const registerModal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+            if (registerModal) {
+                registerModal.hide();
+            }
+            
+            // Hapus backdrop
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (backdrop) {
+                backdrop.remove();
+            }
+            document.body.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+            
+            // Clear form
+            document.getElementById('registerName').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+
+            alert('Pendaftaran berhasil! Silakan login.');
+            
+            // Tampilkan modal login
+            setTimeout(() => {
+                let loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                loginModal.show();
+            }, 300);
+        });
+
+        function logout() {
+            if (confirm('Yakin ingin keluar?')) {
+                localStorage.removeItem('currentUser');
+                currentUser = null;
+                
+                // Reset cart and close any open panels
+                cart = [];
+                document.getElementById('notificationPanel').classList.remove('show');
+                
+                hideDashboard();
+                showPage('homePage');
+                
+                alert('Anda telah keluar. Sampai jumpa lagi!');
+            }
+        }
+
+        // Auto logout when page is closed or refreshed
+        window.addEventListener('beforeunload', function() {
+            localStorage.removeItem('currentUser');
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('.sidebar-menu a').forEach(menu => menu.classList.remove('active'));
+            const menuId = 'menu' + pageId.replace('Page', '').charAt(0).toUpperCase() + pageId.replace('Page', '').slice(1);
+            const menuElement = document.getElementById(menuId);
+            if (menuElement) menuElement.classList.add('active');
+
+            const pageTitles = {
+                'homePage': 'Dashboard',
+                'konsultasiPage': 'Konsultasi Mentor',
+                'komunitasPage': 'Komunitas',
+                'tokoPage': 'Toko Bisnis',
+                'artikelPage': 'Artikel Bisnis',
+                'profilPage': 'Profil Saya',
+                'pengaturanPage': 'Pengaturan'
+            };
+            document.getElementById('pageTitle').textContent = pageTitles[pageId] || 'Dashboard';
+
+            // Close sidebar on mobile after navigation
+            if (window.innerWidth <= 768) {
+                document.querySelector('.sidebar').classList.remove('show');
+                document.getElementById('mobileOverlay').classList.remove('show');
+            }
+        }
+
+        // Toggle sidebar for mobile
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('show');
+            document.getElementById('mobileOverlay').classList.toggle('show');
+        }
+
+        // Notification Functions
+        function toggleNotificationPanel() {
+            document.getElementById('notificationPanel').classList.toggle('show');
+        }
+
+        function addNotification(type, title, message, category = 'general') {
+            // Check if notification category is enabled
+            if (category === 'konsultasi' && !settings.notifKonsultasi) return;
+            if (category === 'komunitas' && !settings.notifKomunitas) return;
+            if (category === 'artikel' && !settings.notifArtikel) return;
+            if (category === 'pembayaran' && !settings.notifPembayaran) return;
+
+            const notification = {
+                id: Date.now(),
+                type: type, // success, info, warning
+                title: title,
+                message: message,
+                category: category,
+                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                read: false
+            };
+
+            notifications.unshift(notification);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateNotificationUI();
+
+            // Play notification sound if enabled
+            if (settings.notifSound) {
+                playNotificationSound();
+            }
+        }
+
+        function playNotificationSound() {
+            // Create simple beep sound using Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        function updateNotificationUI() {
+            const unreadCount = notifications.filter(n => !n.read).length;
+            const badge = document.getElementById('notificationBadge');
+            
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+
+            const notificationList = document.getElementById('notificationList');
+            if (notifications.length === 0) {
+                notificationList.innerHTML = '<p class="text-center text-muted p-4">Tidak ada notifikasi</p>';
+            } else {
+                notificationList.innerHTML = notifications.map(notif => `
+                    <div class="notification-item ${notif.read ? '' : 'unread'}" onclick="markAsRead(${notif.id})">
+                        <div class="d-flex">
+                            <div class="notification-icon-type ${notif.type}">
+                                <i class="bi bi-${notif.type === 'success' ? 'check-circle' : notif.type === 'info' ? 'info-circle' : 'exclamation-circle'}"></i>
+                            </div>
+                            <div class="notification-item-content">
+                                <div class="notification-item-title">${notif.title}</div>
+                                <div class="notification-item-message">${notif.message}</div>
+                                <div class="notification-item-time">${notif.time}</div>
+                            </div>
+                        </div>
+                        <i class="bi bi-x notification-delete" onclick="deleteNotification(event, ${notif.id})"></i>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function markAsRead(notifId) {
+            const notif = notifications.find(n => n.id === notifId);
+            if (notif) {
+                notif.read = true;
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+                updateNotificationUI();
+            }
+        }
+
+        function markAllAsRead() {
+            notifications.forEach(n => n.read = true);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateNotificationUI();
+        }
+
+        function deleteNotification(event, notifId) {
+            event.stopPropagation();
+            notifications = notifications.filter(n => n.id !== notifId);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateNotificationUI();
+        }
+
+        function clearAllNotifications() {
+            if (confirm('Hapus semua notifikasi?')) {
+                notifications = [];
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+                updateNotificationUI();
+            }
+        }
+
+        // Settings Functions
+        function saveAccountSettings() {
+            const newName = document.getElementById('settingsName').value;
+            const newEmail = document.getElementById('settingsEmail').value;
+            const newPhone = document.getElementById('settingsPhone').value;
+
+            if (!newName || !newEmail) {
+                alert('Nama dan email harus diisi!');
+                return;
+            }
+
+            currentUser.name = newName;
+            currentUser.email = newEmail;
+            currentUser.phone = newPhone;
+
+            // Update in users array
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            loadUserData();
+            
+            alert('✓ Perubahan berhasil disimpan!');
+            addNotification('success', 'Profil Diperbarui', 'Informasi akun Anda berhasil diperbarui', 'general');
+        }
+
+        function changePassword() {
+            const oldPass = document.getElementById('oldPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if (!oldPass || !newPass || !confirmPass) {
+                alert('Semua field password harus diisi!');
+                return;
+            }
+
+            if (oldPass !== currentUser.password) {
+                alert('Password lama tidak sesuai!');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                alert('Password baru dan konfirmasi tidak cocok!');
+                return;
+            }
+
+            if (newPass.length < 6) {
+                alert('Password minimal 6 karakter!');
+                return;
+            }
+
+            currentUser.password = newPass;
+            
+            // Update in users array
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Clear password fields
+            document.getElementById('oldPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+
+            alert('✓ Password berhasil diubah!');
+            addNotification('success', 'Password Diubah', 'Password Anda telah berhasil diperbarui', 'general');
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoData = e.target.result;
+                    currentUser.photo = photoData;
+                    
+                    // Update in users array
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    const userIndex = users.findIndex(u => u.email === currentUser.email);
+                    if (userIndex !== -1) {
+                        users[userIndex] = currentUser;
+                        localStorage.setItem('users', JSON.stringify(users));
+                    }
+
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    document.getElementById('profilePhoto').src = photoData;
+                    document.getElementById('profilePhoto').style.display = 'block';
+                    document.getElementById('profilePhotoIcon').style.display = 'none';
+                    
+                    addNotification('success', 'Foto Profil Diperbarui', 'Foto profil Anda berhasil diubah', 'general');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveNotificationSettings() {
+            settings.notifKonsultasi = document.getElementById('notifKonsultasi').checked;
+            settings.notifKomunitas = document.getElementById('notifKomunitas').checked;
+            settings.notifArtikel = document.getElementById('notifArtikel').checked;
+            settings.notifPembayaran = document.getElementById('notifPembayaran').checked;
+            settings.notifSound = document.getElementById('notifSound').checked;
+            
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+        }
+
+        function toggleDarkMode() {
+            settings.darkMode = document.getElementById('darkMode').checked;
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+            
+            if (settings.darkMode) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        }
+
+        function saveLanguage() {
+            settings.language = document.getElementById('languageSetting').value;
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+            alert('Bahasa akan diterapkan setelah aplikasi dimuat ulang');
+        }
+
+        function savePrivacySettings() {
+            settings.publicProfile = document.getElementById('publicProfile').checked;
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+        }
+
+        // Load recommendations
+        function loadRecommendations() {
+            const recommendedMentors = document.getElementById('recommendedMentors');
+            recommendedMentors.innerHTML = mentors.slice(0, 2).map(mentor => `
+                <div class="d-flex gap-3 mb-3 p-2">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; overflow: hidden;">
+                        ${mentor.photo ? 
+                            `<img src="${mentor.photo}" alt="${mentor.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                             <div style="display: none; font-weight: 600;">${mentor.initial}</div>` 
+                            : 
+                            `<div style="font-weight: 600;">${mentor.initial}</div>`
+                        }
+                    </div>
+                    <div>
+                        <h6 class="mb-1">${mentor.name}</h6>
+                        <small class="text-muted">${mentor.specialty}</small>
+                    </div>
+                </div>
+            `).join('');
+
+            const latestArticles = document.getElementById('latestArticles');
+            latestArticles.innerHTML = articles.slice(0, 3).map(article => `
+                <div class="mb-3 p-2">
+                    <h6 class="mb-1">${article.title}</h6>
+                    <small class="text-muted">${article.date}</small>
+                </div>
+            `).join('');
+        }
+
+        // Load mentors
+        function loadMentors() {
+            const mentorList = document.getElementById('mentorList');
+            mentorList.innerHTML = mentors.map(mentor => `
+                <div class="mentor-card">
+                    <div class="mentor-avatar">
+                        ${mentor.photo ? 
+                            `<img src="${mentor.photo}" alt="${mentor.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                             <div class="initial" style="display: none;">${mentor.initial}</div>` 
+                            : 
+                            `<div class="initial">${mentor.initial}</div>`
+                        }
+                    </div>
+                    <div class="mentor-info">
+                        <h5>${mentor.name}</h5>
+                        <div class="mentor-specialty">${mentor.specialty}</div>
+                        <p class="text-muted mb-2">${mentor.desc}</p>
+                        <div class="mentor-rating mb-2">
+                            <i class="bi bi-star-fill"></i> ${mentor.rating} • <strong>Rp ${mentor.price.toLocaleString('id-ID')}</strong>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="bookMentor(${mentor.id})">
+                            <i class="bi bi-calendar-check me-1"></i>Booking Konsultasi
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function bookMentor(mentorId) {
+            const mentor = mentors.find(m => m.id === mentorId);
+            if (confirm(`Booking konsultasi dengan ${mentor.name}?\nBiaya: Rp ${mentor.price.toLocaleString('id-ID')}\n\nAnda akan dihubungi untuk mengatur jadwal.`)) {
+                // Add notification
+                addNotification('success', 'Booking Berhasil', `Konsultasi dengan ${mentor.name} berhasil dibooking`, 'konsultasi');
+                
+                // Add to transaction
+                transactions.push({
+                    product: `Konsultasi - ${mentor.name}`,
+                    date: new Date().toLocaleDateString('id-ID'),
+                    amount: mentor.price,
+                    status: 'Berhasil'
+                });
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+                updateTransactionHistory();
+                
+                alert('✓ Booking berhasil! Tim kami akan menghubungi Anda segera.');
+            }
+        }
+
+        // Load posts
+        function loadPosts() {
+            const postList = document.getElementById('postList');
+            postList.innerHTML = posts.map(post => `
+                <div class="post-card">
+                    <div class="post-header">
+<div class="post-avatar" style="width:45px;height:45px;overflow:hidden;border-radius:50%;">
+    <img src="${post.photo}" style="width:100%;height:100%;object-fit:cover;">
+</div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0">${post.author}</h6>
+                            <small class="text-muted">${post.time}</small>
+                        </div>
+                    </div>
+                    <p>${post.content}</p>
+                    <div class="post-actions">
+                        <span class="post-action" onclick="likePost(${post.id})">
+                            <i class="bi bi-heart"></i> ${post.likes} Suka
+                        </span>
+                        <span class="post-action">
+                            <i class="bi bi-chat"></i> ${post.comments} Komentar
+                        </span>
+                        <span class="post-action">
+                            <i class="bi bi-share"></i> Bagikan
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showCreatePost() {
+            const content = prompt('Tulis postingan Anda:');
+            if (content && content.trim()) {
+                posts.unshift({
+                    id: posts.length + 1,
+                    author: currentUser.name,
+                    content: content,
+                    likes: 0,
+                    comments: 0,
+                    time: 'Baru saja'
+                });
+                loadPosts();
+                
+                // Add notification to all users about new post
+                addNotification('info', 'Postingan Baru', `${currentUser.name} membuat postingan baru di komunitas`, 'komunitas');
+            }
+        }
+
+        function likePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.likes++;
+                loadPosts();
+            }
+        }
+
+        // Load products
+        function loadProducts() {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = products.map(product => `
+                <div class="product-card">
+<div class="product-image" style="overflow:hidden;">
+<img src="${product.image}" style="width:100%;height:100%;object-fit:cover;">
+</div>
+                    <div class="product-info">
+                        <span class="badge bg-secondary mb-2">${product.category}</span>
+                        <h5>${product.name}</h5>
+                        <p class="text-muted small">${product.desc}</p>
+                        <div class="product-price">Rp ${product.price.toLocaleString('id-ID')}</div>
+                        <button class="btn btn-primary w-100" onclick="addToCart(${product.id})">
+                            <i class="bi bi-cart-plus me-1"></i> Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                document.getElementById('cartCount').textContent = cart.length;
+                
+                // Simulate payment after 2 seconds
+                setTimeout(() => {
+                    // Add transaction
+                    transactions.push({
+                        product: product.name,
+                        date: new Date().toLocaleDateString('id-ID'),
+                        amount: product.price,
+                        status: 'Berhasil'
+                    });
+                    localStorage.setItem('transactions', JSON.stringify(transactions));
+                    updateTransactionHistory();
+                    
+                    // Add notification
+                    addNotification('success', 'Pembayaran Berhasil', `Pembelian ${product.name} telah berhasil diproses`, 'pembayaran');
+                }, 2000);
+                
+                alert(`✓ ${product.name} ditambahkan ke keranjang!\n\nProses pembayaran otomatis akan dimulai...`);
+            }
+        }
+
+        // Load articles
+        function loadArticles() {
+            const articleList = document.getElementById('articleList');
+            articleList.innerHTML = articles.map(article => `
+                <div class="article-card">
+<div class="article-thumbnail" style="overflow:hidden;">
+<img src="${article.image}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+</div>
+                    <div class="article-content">
+                        <h5>${article.title}</h5>
+                        <p class="text-muted">${article.excerpt}</p>
+                        <div class="article-meta">
+                            <i class="bi bi-person"></i> ${article.author} • 
+                            <i class="bi bi-calendar"></i> ${article.date}
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-primary btn-sm" onclick="readArticle(${article.id})">
+                                <i class="bi bi-book me-1"></i> Baca Artikel
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-bookmark"></i> Simpan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function readArticle(articleId) {
+            const article = articles.find(a => a.id === articleId);
+            if (article) {
+                alert(`Membuka artikel: ${article.title}\n\n${article.excerpt}`);
+                
+                // Simulate article read and add notification for new related articles
+                setTimeout(() => {
+                    addNotification('info', 'Artikel Rekomendasi', 'Ada artikel baru yang mungkin Anda suka!', 'artikel');
+                }, 3000);
+            }
+        }
+
+        // Add some initial notifications on first load
+        function initializeNotifications() {
+            const hasInitNotif = localStorage.getItem('hasInitNotif');
+            if (!hasInitNotif) {
+                addNotification('info', 'Selamat Datang!', 'Terima kasih telah bergabung dengan Konsul.ind', 'general');
+                addNotification('info', 'Artikel Baru', 'Ada 3 artikel baru yang tersedia untuk Anda', 'artikel');
+                localStorage.setItem('hasInitNotif', 'true');
+            }
+        }
+
+        // Chatbot
+        function toggleChatbot() {
+            document.getElementById('chatbotWindow').classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatMessages = document.getElementById('chatMessages');
+                
+                chatMessages.innerHTML += `
+                    <div class="chat-message user">${message}</div>
+                `;
+                
+                input.value = '';
+                
+                setTimeout(() => {
+                    let botResponse = 'Maaf, saya belum memahami pertanyaan Anda. Coba tanyakan tentang fitur kami.';
+                    
+                    if (message.toLowerCase().includes('mentor') || message.toLowerCase().includes('konsultasi')) {
+                        botResponse = 'Untuk konsultasi dengan mentor, silakan kunjungi menu Konsultasi. Kami memiliki 500+ mentor ahli di berbagai bidang!';
+                    } else if (message.toLowerCase().includes('artikel')) {
+                        botResponse = 'Anda bisa membaca berbagai artikel bisnis terkini di menu Artikel. Ada ratusan artikel edukatif untuk Anda!';
+                    } else if (message.toLowerCase().includes('toko') || message.toLowerCase().includes('produk')) {
+                        botResponse = 'Kunjungi menu Toko Bisnis untuk melihat berbagai produk digital, tools, dan layanan untuk bisnis Anda.';
+                    } else if (message.toLowerCase().includes('komunitas')) {
+                        botResponse = 'Di menu Komunitas, Anda bisa berdiskusi dengan 10,000+ entrepreneur dan pemilik bisnis lainnya!';
+                    } else if (message.toLowerCase().includes('harga') || message.toLowerCase().includes('biaya')) {
+                        botResponse = 'Biaya konsultasi mentor mulai dari Rp 150.000 per sesi. Untuk produk digital, harganya bervariasi mulai dari Rp 79.000.';
+                    }
+                    
+                    chatMessages.innerHTML += `
+                        <div class="chat-message bot">${botResponse}</div>
+                    `;
+                    
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 500);
+            }
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Initialize
+        initApp();
+        
+        // Initialize notifications if user is logged in
+        if (currentUser) {
+            initializeNotifications();
+        }
+
+        // Close notification panel when clicking outside
+        document.addEventListener('click', function(event) {
+            const notifPanel = document.getElementById('notificationPanel');
+            const notifIcon = document.querySelector('.notification-icon');
+            
+            if (notifPanel.classList.contains('show') && 
+                !notifPanel.contains(event.target) && 
+                !notifIcon.contains(event.target)) {
+                notifPanel.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
